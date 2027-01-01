@@ -1,0 +1,15 @@
+# GitBOOT
+
+[English](README.md)
+
+Seu assistente, no seu computador. Você manda, você para tudo.
+
+Ele é pensado para três usos:
+
+- **Trabalho contínuo:** tarefas que rodam sozinhas, vigia, rotina e acompanhamento.
+- **Tarefas pessoais:** o que você pede no dia a dia, num lugar só.
+- **Time de IAs:** várias IAs, cada uma com nome e papel, coordenadas por um chefe de gabinete.
+
+Projeto no começo. Só funciona o que está listado abaixo.
+
+## O que já funciona

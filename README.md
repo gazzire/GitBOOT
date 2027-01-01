@@ -1,3 +1,15 @@
 # GitBOOT
 
+[Português](README.pt-BR.md)
+
 Your own assistant, on your own computer. You give the order, you can stop everything.
+
+It is meant for three things:
+
+- **Continuous work:** jobs that run on their own, watching, routines and follow up.
+- **Personal tasks:** what you ask for day to day, kept in one place.
+- **A team of AIs:** several AIs, each with a name and a role, coordinated by a chief of staff.
+
+Early stage. Only what is listed below works today.
+
+## What works
