@@ -25,6 +25,8 @@
 <ul id="lista"></ul>
 <h2>Rotinas</h2>
 <ul id="rotinas"></ul>
+<h2>Histórico</h2>
+<ul id="historico"></ul>
 <script>
 let parado = false;
 const $ = (id) => document.getElementById(id);
@@ -55,6 +57,8 @@ function linha(texto) {
 }
 
 function mostrar(estado) {
+  $("historico").replaceChildren(...estado.historico.map((h) =>
+    linha(h.quando.slice(5, 16).replace("T", " ") + "  " + h.texto)));
   $("rotinas").replaceChildren(...estado.rotinas.map((r) =>
     linha(r.nome + (r.cada ? ` (a cada ${r.cada} min)` : ` (às ${r.as})`))));
   parado = estado.parado;

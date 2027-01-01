@@ -11,6 +11,7 @@ import subprocess
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from historico import Historico
 from parada import Executor, Parada
 from rotinas import Relogio, Rotinas
 from tarefas import AQUI, DADOS, Tarefas
@@ -34,6 +35,7 @@ def criar(pasta=DADOS, porta=PORTA):
     tarefas, chave = Tarefas(pasta), chave_local(pasta)
     parada = Parada(pasta)
     rotinas = Rotinas(pasta)
+    historico = Historico(pasta)
 
     class Tela(BaseHTTPRequestHandler):
         def _enviar(self, corpo, codigo=200, tipo="application/json"):
@@ -55,7 +57,7 @@ def criar(pasta=DADOS, porta=PORTA):
 
         def _estado(self):
             return {"tarefas": tarefas.listar(), "parado": parada.parado(),
-                    "rotinas": rotinas.listar()}
+                    "rotinas": rotinas.listar(), "historico": historico.ultimos()}
 
         def do_GET(self):
             if self.path == "/":
@@ -82,11 +84,13 @@ def criar(pasta=DADOS, porta=PORTA):
 
         def _ordem(self, caminho, dados):
             if caminho == "/api/nova":
-                tarefas.nova(dados["texto"])
+                historico.anotar("tarefa criada: " + tarefas.nova(dados["texto"])["texto"])
             elif caminho == "/api/marcar":
-                tarefas.marcar(dados["id"], dados["feita"])
+                t = tarefas.marcar(dados["id"], dados["feita"])
+                historico.anotar(("tarefa feita: " if t["feita"] else "tarefa reaberta: ") + t["texto"])
             elif caminho == "/api/parar":
                 parada.parar() if dados["parado"] else parada.liberar()
+                historico.anotar("parado pela tela" if dados["parado"] else "liberado pela tela")
             else:
                 return False
             return True
@@ -96,7 +100,7 @@ def criar(pasta=DADOS, porta=PORTA):
 
     servidor = ThreadingHTTPServer(("127.0.0.1", porta), Tela)
     servidor.chave = chave
-    servidor.relogio = Relogio(rotinas, Executor(parada), cwd=AQUI)
+    servidor.relogio = Relogio(rotinas, Executor(parada), historico, cwd=AQUI)
     return servidor
 
 

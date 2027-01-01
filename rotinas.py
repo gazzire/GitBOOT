@@ -11,7 +11,9 @@ terminal: a tela não cria comando.
 import datetime
 import json
 import os
+import subprocess
 import sys
+import tempfile
 import threading
 
 from parada import Parado
@@ -92,7 +94,8 @@ class Rotinas:
 class Relogio:
     """Olha de tempos em tempos e inicia o que venceu, sempre pelo Executor."""
 
-    def __init__(self, rotinas, executor, **opcoes):
+    def __init__(self, rotinas, executor, historico=None, **opcoes):
+        self.historico = historico
         self.rotinas = rotinas
         self.executor = executor
         self.opcoes = opcoes
@@ -122,7 +125,32 @@ class Relogio:
         return iniciadas
 
     def iniciar(self, rotina):
-        return self.executor.iniciar(rotina["comando"], **self.opcoes)
+        if not self.historico:
+            return self.executor.iniciar(rotina["comando"], **self.opcoes)
+        saida = tempfile.TemporaryFile()
+        try:
+            processo = self.executor.iniciar(
+                rotina["comando"], stdin=subprocess.DEVNULL, stdout=saida, stderr=subprocess.STDOUT,
+                env={**os.environ, "PYTHONIOENCODING": "utf-8"}, **self.opcoes)
+        except Exception as e:
+            saida.close()
+            self.historico.anotar(f"{rotina['nome']}: não começou. {e}")
+            raise
+        self.historico.anotar(f"{rotina['nome']}: começou")
+        threading.Thread(target=self._esperar, args=(rotina["nome"], processo, saida), daemon=True).start()
+        return processo
+
+    def _esperar(self, nome, processo, saida):
+        codigo = processo.wait()
+        with saida:
+            saida.seek(max(saida.seek(0, os.SEEK_END) - 2000, 0))
+            linhas = saida.read().decode("utf-8", "replace").strip().splitlines()
+        ultima = linhas[-1].strip() if linhas else ""
+        if self.executor.parada.parado():
+            fim = "interrompida"
+        else:
+            fim = "terminou" if codigo == 0 else f"falhou (código {codigo})"
+        self.historico.anotar(f"{nome}: {fim}. {ultima}" if ultima else f"{nome}: {fim}")
 
     def rodar(self, intervalo=5):
         while not self.fim.wait(intervalo):
