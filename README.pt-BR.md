@@ -19,3 +19,4 @@ Projeto no começo. Só funciona o que está listado abaixo.
 - **Parar tudo**, pelo botão ou `python parada.py parar` (`liberar` para soltar). Os programas que o GitBOOT iniciou são fechados, com os filhos, e nada novo começa.
 - **Rotinas** a cada N minutos ou em hora marcada: `python rotinas.py nova "cópia" --cada 60 -- python copia.py` (ou `--as 08:00`). Rodam enquanto o `servidor.py` está ligado e param junto com tudo. Comando só se cria no terminal, nunca pela tela.
 - **Vigia** de pasta, página ou repositório git: `python vigia.py ver ALVO` diz se mudou; `python vigia.py nova ALVO --cada 60` fica olhando. Página que muda a cada visita sempre vai aparecer como mudada.
+- **Histórico** de tarefas, paradas e rotinas, com a última linha que cada rotina escreveu: na tela ou `python historico.py`. Fica no seu computador; não deixe uma rotina escrever senha.
