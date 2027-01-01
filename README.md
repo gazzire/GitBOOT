@@ -15,3 +15,4 @@ Early stage. Only what is listed below works today.
 ## What works
 
 - **Task list** saved on your computer, Python only: `python tarefas.py nova "call the bank"`, `python tarefas.py listar`, `python tarefas.py feita 1`.
+- **Local screen** in the browser: `python servidor.py --abrir`. It only answers on this computer and only with the key in the link.
