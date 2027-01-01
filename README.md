@@ -23,3 +23,4 @@ Early stage. Only what is listed below works today.
 - **Team** of AIs, each with a name, a role and the command that calls it: `python equipe.py nova reviewer "review text" -- claude -p`. Registered only in the terminal.
 - **[multiBRIDGE](https://github.com/gazzire/multiBRIDGE)** link: invite `gitboot` there, paste its key into `dados/ponte-chave.txt`, then `python ligacao.py quem`, `ler`, `mandar`. Stopping the bridge stops GitBOOT on the next read.
 - **Chief of staff**: `python chefe.py pedir "review the site text"` picks an AI by the words in its role (or `--para NAME`), calls it, prints the answer and records it. The answer is never executed. The AI runs with whatever permissions its own command has.
+- **Library** search in [Alexandria](https://github.com/gazzire/Alexandria-Biblioteca), cloned next to this folder: `python biblioteca.py buscar postgres`.
