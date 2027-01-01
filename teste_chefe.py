@@ -32,6 +32,12 @@ class TesteChefe(unittest.TestCase):
         self.assertIn("confira a lição", resposta)
         self.assertEqual(self.chefe.historico.ultimos()[0]["texto"], "chefe: ana respondeu")
 
+    def test_resposta_sem_codigos_de_terminal_nem_avisos(self):
+        codigo = ("import sys; sys.stderr.write('carregando'); "
+                  "sys.stdout.write(chr(27) + '[?25l' + chr(27) + '[2K' + 'pronto' + chr(27) + '[?25h')")
+        self.chefe.equipe.nova("ana", "revisar", [sys.executable, "-c", codigo])
+        self.assertEqual(self.chefe.pedir("x")[1], "pronto")
+
     def test_parar_encerra_a_ia(self):
         self.chefe.equipe.nova("ana", "revisar", [sys.executable, "-c", "import time; time.sleep(60)"])
         threading.Timer(1, self.chefe.parada.parar).start()

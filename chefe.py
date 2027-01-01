@@ -22,6 +22,12 @@ from parada import Executor, Parada, Parado
 from tarefas import AQUI, DADOS
 
 PRAZO = 600
+# códigos de cor e cursor que programas de terminal misturam ao texto
+CODIGOS = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+
+
+def limpar(dados):
+    return CODIGOS.sub("", dados.decode("utf-8", "replace")).strip()
 
 
 def palavras(texto):
@@ -66,11 +72,12 @@ class Chefe:
 
     def _chamar(self, ia, texto):
         comando = [shutil.which(ia["comando"][0]) or ia["comando"][0], *ia["comando"][1:]]
-        with tempfile.TemporaryFile() as entrada, tempfile.TemporaryFile() as saida:
+        with tempfile.TemporaryFile() as entrada, tempfile.TemporaryFile() as saida, \
+                tempfile.TemporaryFile() as erros:
             entrada.write(texto.encode("utf-8"))
             entrada.seek(0)
             processo = self.executor.iniciar(
-                comando, stdin=entrada, stdout=saida, stderr=subprocess.STDOUT, cwd=AQUI,
+                comando, stdin=entrada, stdout=saida, stderr=erros, cwd=AQUI,
                 env={**os.environ, "PYTHONIOENCODING": "utf-8"})
             self.historico.anotar(f"chefe: pedi a {ia['nome']}")
             try:
@@ -80,13 +87,15 @@ class Chefe:
                 self.historico.anotar(f"chefe: {ia['nome']} interrompida")
                 raise OSError(f"{ia['nome']} foi interrompida ({type(e).__name__})")
             saida.seek(0)
-            resposta = saida.read().decode("utf-8", "replace").strip()
+            resposta = limpar(saida.read())
+            erros.seek(0)
+            erro = limpar(erros.read())
         if self.parada.parado():
             self.historico.anotar(f"chefe: {ia['nome']} interrompida")
             raise Parado("parado pelo dono")
         if codigo:
             self.historico.anotar(f"chefe: {ia['nome']} falhou (código {codigo})")
-            raise OSError(f"{ia['nome']} falhou: {resposta[-300:]}")
+            raise OSError(f"{ia['nome']} falhou: {(erro or resposta)[-300:]}")
         self.historico.anotar(f"chefe: {ia['nome']} respondeu")
         return resposta
 
