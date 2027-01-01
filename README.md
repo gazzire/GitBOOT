@@ -16,4 +16,5 @@ Early stage. Only what is listed below works today.
 
 - **Task list** saved on your computer, Python only: `python tarefas.py nova "call the bank"`, `python tarefas.py listar`, `python tarefas.py feita 1`.
 - **Local screen** in the browser: `python servidor.py --abrir`. It only answers on this computer and only with the key in the link.
-- **Stop everything**, by button or `python parada.py parar` (`liberar` to release). Programs started by GitBOOT are closed, children included, and nothing new starts. Nothing runs on its own yet.
+- **Stop everything**, by button or `python parada.py parar` (`liberar` to release). Programs started by GitBOOT are closed, children included, and nothing new starts.
+- **Routines** every N minutes or at a set time: `python rotinas.py nova "backup" --cada 60 -- python backup.py` (or `--as 08:00`). They run while `servidor.py` is on, and stop with everything else. Commands are created only in the terminal, never from the screen.
