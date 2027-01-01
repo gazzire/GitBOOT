@@ -16,3 +16,4 @@ Projeto no começo. Só funciona o que está listado abaixo.
 
 - **Lista de tarefas** gravada no seu computador, só com Python: `python tarefas.py nova "ligar no banco"`, `python tarefas.py listar`, `python tarefas.py feita 1`.
 - **Tela local** no navegador: `python servidor.py --abrir`. Só responde neste computador e só com a chave do link.
+- **Parar tudo**, pelo botão ou `python parada.py parar` (`liberar` para soltar). Os programas que o GitBOOT iniciou são fechados, com os filhos, e nada novo começa. Ainda nada roda sozinho.

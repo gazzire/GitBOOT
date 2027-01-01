@@ -13,9 +13,10 @@
   ul { list-style: none; padding: 0; }
   li { padding: .3rem 0; border-bottom: 1px solid #8884; overflow-wrap: anywhere; }
   .feita span { text-decoration: line-through; opacity: .6; }
+  .parado header { border-bottom: 4px solid #c33; }
   #aviso { color: #c33; min-height: 1.5em; }
 </style>
-<header><h1>GitBOOT</h1></header>
+<header><h1>GitBOOT</h1><button type="button" id="parar">Parar tudo</button></header>
 <form id="nova">
   <input type="text" id="texto" placeholder="O que precisa ser feito?" aria-label="Nova tarefa" maxlength="2000" required>
   <button>Adicionar</button>
@@ -23,6 +24,7 @@
 <p id="aviso" role="status"></p>
 <ul id="lista"></ul>
 <script>
+let parado = false;
 const $ = (id) => document.getElementById(id);
 const doLink = new URLSearchParams(location.hash.slice(1)).get("chave");
 if (doLink) { localStorage.setItem("chave", doLink); history.replaceState(null, "", "/"); }
@@ -45,6 +47,9 @@ async function chamar(caminho, dados) {
 }
 
 function mostrar(estado) {
+  parado = estado.parado;
+  $("parar").textContent = parado ? "Liberar" : "Parar tudo";
+  document.body.classList.toggle("parado", parado);
   $("lista").replaceChildren(...estado.tarefas.map((t) => {
     const li = document.createElement("li");
     const rotulo = document.createElement("label");
@@ -61,6 +66,7 @@ function mostrar(estado) {
   }));
 }
 
+$("parar").onclick = () => chamar("/api/parar", { parado: !parado });
 $("nova").onsubmit = async (e) => {
   e.preventDefault();
   if (await chamar("/api/nova", { texto: $("texto").value })) $("texto").value = "";

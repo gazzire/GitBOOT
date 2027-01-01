@@ -10,6 +10,7 @@ import secrets
 import subprocess
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from parada import Parada
 from tarefas import AQUI, DADOS, Tarefas
 
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
@@ -29,6 +30,7 @@ def chave_local(pasta):
 
 def criar(pasta=DADOS, porta=PORTA):
     tarefas, chave = Tarefas(pasta), chave_local(pasta)
+    parada = Parada(pasta)
 
     class Tela(BaseHTTPRequestHandler):
         def _enviar(self, corpo, codigo=200, tipo="application/json"):
@@ -49,7 +51,7 @@ def criar(pasta=DADOS, porta=PORTA):
             return certa
 
         def _estado(self):
-            return {"tarefas": tarefas.listar()}
+            return {"tarefas": tarefas.listar(), "parado": parada.parado()}
 
         def do_GET(self):
             if self.path == "/":
@@ -79,6 +81,8 @@ def criar(pasta=DADOS, porta=PORTA):
                 tarefas.nova(dados["texto"])
             elif caminho == "/api/marcar":
                 tarefas.marcar(dados["id"], dados["feita"])
+            elif caminho == "/api/parar":
+                parada.parar() if dados["parado"] else parada.liberar()
             else:
                 return False
             return True

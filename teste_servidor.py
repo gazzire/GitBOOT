@@ -35,6 +35,10 @@ class TesteServidor(unittest.TestCase):
         self.assertEqual(codigo, 200)
         self.assertTrue(json.loads(corpo)["tarefas"][0]["feita"])
 
+    def test_parar_e_liberar_pela_tela(self):
+        self.assertTrue(json.loads(self.pedir("/api/parar", {"parado": True})[1])["parado"])
+        self.assertFalse(json.loads(self.pedir("/api/parar", {"parado": False})[1])["parado"])
+
     def test_sem_chave_nao_entra(self):
         self.assertEqual(self.pedir("/api/estado", chave="")[0], 401)
         self.assertEqual(self.pedir("/api/nova", {"texto": "x"}, chave="errada")[0], 401)
