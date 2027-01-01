@@ -21,3 +21,4 @@ Early stage. Only what is listed below works today.
 - **Watch** a folder, a web page or a git repository: `python vigia.py ver TARGET` says whether it changed; `python vigia.py nova TARGET --cada 60` keeps looking. Pages with content that changes on every visit will always show as changed.
 - **History** of tasks, stops and routine runs, with the last line each routine printed: on the screen or `python historico.py`. It stays on your computer; do not let a routine print passwords.
 - **Team** of AIs, each with a name, a role and the command that calls it: `python equipe.py nova reviewer "review text" -- claude -p`. Registered only in the terminal.
+- **[multiBRIDGE](https://github.com/gazzire/multiBRIDGE)** link: invite `gitboot` there, paste its key into `dados/ponte-chave.txt`, then `python ligacao.py quem`, `ler`, `mandar`. Stopping the bridge stops GitBOOT on the next read.
