@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitBOOT</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+  header, form { display: flex; gap: .5rem; align-items: center; }
+  header { justify-content: space-between; }
+  input[type=text] { flex: 1; }
+  input, button { font: inherit; padding: .4rem .7rem; }
+  ul { list-style: none; padding: 0; }
+  li { padding: .3rem 0; border-bottom: 1px solid #8884; overflow-wrap: anywhere; }
+  .feita span { text-decoration: line-through; opacity: .6; }
+  #aviso { color: #c33; min-height: 1.5em; }
+</style>
+<header><h1>GitBOOT</h1></header>
+<form id="nova">
+  <input type="text" id="texto" placeholder="O que precisa ser feito?" aria-label="Nova tarefa" maxlength="2000" required>
+  <button>Adicionar</button>
+</form>
+<p id="aviso" role="status"></p>
+<ul id="lista"></ul>
+<script>
+const $ = (id) => document.getElementById(id);
+const doLink = new URLSearchParams(location.hash.slice(1)).get("chave");
+if (doLink) { localStorage.setItem("chave", doLink); history.replaceState(null, "", "/"); }
+
+async function chamar(caminho, dados) {
+  try {
+    const r = await fetch(caminho, {
+      method: dados ? "POST" : "GET",
+      headers: { "X-Chave": localStorage.getItem("chave") || "" },
+      body: dados ? JSON.stringify(dados) : undefined,
+    });
+    const resposta = await r.json();
+    $("aviso").textContent = resposta.erro || "";
+    if (!resposta.erro) mostrar(resposta);
+    return !resposta.erro;
+  } catch {
+    $("aviso").textContent = "GitBOOT desligado.";
+    return false;
+  }
+}
+
+function mostrar(estado) {
+  $("lista").replaceChildren(...estado.tarefas.map((t) => {
+    const li = document.createElement("li");
+    const rotulo = document.createElement("label");
+    const caixa = document.createElement("input");
+    const texto = document.createElement("span");
+    caixa.type = "checkbox";
+    caixa.checked = t.feita;
+    caixa.onchange = () => chamar("/api/marcar", { id: t.id, feita: caixa.checked });
+    texto.textContent = " " + t.texto;
+    li.className = t.feita ? "feita" : "";
+    rotulo.append(caixa, texto);
+    li.append(rotulo);
+    return li;
+  }));
+}
+
+$("nova").onsubmit = async (e) => {
+  e.preventDefault();
+  if (await chamar("/api/nova", { texto: $("texto").value })) $("texto").value = "";
+};
+chamar("/api/estado");
+setInterval(() => chamar("/api/estado"), 5000);
+</script>
+</html>

@@ -15,3 +15,4 @@ Projeto no começo. Só funciona o que está listado abaixo.
 ## O que já funciona
 
 - **Lista de tarefas** gravada no seu computador, só com Python: `python tarefas.py nova "ligar no banco"`, `python tarefas.py listar`, `python tarefas.py feita 1`.
+- **Tela local** no navegador: `python servidor.py --abrir`. Só responde neste computador e só com a chave do link.
