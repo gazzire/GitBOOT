@@ -8,9 +8,11 @@ import json
 import os
 import secrets
 import subprocess
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from parada import Parada
+from parada import Executor, Parada
+from rotinas import Relogio, Rotinas
 from tarefas import AQUI, DADOS, Tarefas
 
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
@@ -31,6 +33,7 @@ def chave_local(pasta):
 def criar(pasta=DADOS, porta=PORTA):
     tarefas, chave = Tarefas(pasta), chave_local(pasta)
     parada = Parada(pasta)
+    rotinas = Rotinas(pasta)
 
     class Tela(BaseHTTPRequestHandler):
         def _enviar(self, corpo, codigo=200, tipo="application/json"):
@@ -51,7 +54,8 @@ def criar(pasta=DADOS, porta=PORTA):
             return certa
 
         def _estado(self):
-            return {"tarefas": tarefas.listar(), "parado": parada.parado()}
+            return {"tarefas": tarefas.listar(), "parado": parada.parado(),
+                    "rotinas": rotinas.listar()}
 
         def do_GET(self):
             if self.path == "/":
@@ -92,6 +96,7 @@ def criar(pasta=DADOS, porta=PORTA):
 
     servidor = ThreadingHTTPServer(("127.0.0.1", porta), Tela)
     servidor.chave = chave
+    servidor.relogio = Relogio(rotinas, Executor(parada), cwd=AQUI)
     return servidor
 
 
@@ -105,10 +110,14 @@ def main():
     print(f"GitBOOT ligado: {link}", flush=True)
     if a.abrir and os.path.exists(CHROME):
         subprocess.Popen([CHROME, link])
+    threading.Thread(target=servidor.relogio.rodar, daemon=True).start()
     try:
         servidor.serve_forever()
     except KeyboardInterrupt:
         pass
+    finally:
+        servidor.relogio.fim.set()
+        servidor.relogio.executor.encerrar()
 
 
 if __name__ == "__main__":

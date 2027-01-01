@@ -23,6 +23,8 @@
 </form>
 <p id="aviso" role="status"></p>
 <ul id="lista"></ul>
+<h2>Rotinas</h2>
+<ul id="rotinas"></ul>
 <script>
 let parado = false;
 const $ = (id) => document.getElementById(id);
@@ -46,7 +48,15 @@ async function chamar(caminho, dados) {
   }
 }
 
+function linha(texto) {
+  const li = document.createElement("li");
+  li.textContent = texto;
+  return li;
+}
+
 function mostrar(estado) {
+  $("rotinas").replaceChildren(...estado.rotinas.map((r) =>
+    linha(r.nome + (r.cada ? ` (a cada ${r.cada} min)` : ` (às ${r.as})`))));
   parado = estado.parado;
   $("parar").textContent = parado ? "Liberar" : "Parar tudo";
   document.body.classList.toggle("parado", parado);
