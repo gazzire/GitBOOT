@@ -24,3 +24,6 @@ Projeto no começo. Só funciona o que está listado abaixo.
 - Ligação com o **[multiBRIDGE](https://github.com/gazzire/multiBRIDGE)**: convide `gitboot` lá, cole a chave em `dados/ponte-chave.txt` e use `python ligacao.py quem`, `ler`, `mandar`. Parar a ponte para o GitBOOT na próxima leitura.
 - **Chefe de gabinete**: `python chefe.py pedir "revisar o texto do site"` escolhe a IA pelas palavras do papel (ou `--para NOME`), chama, mostra a resposta e anota. A resposta nunca é executada. A IA roda com as permissões que o próprio comando dela tem.
 - Busca na **biblioteca** [Alexandria](https://github.com/gazzire/Alexandria-Biblioteca), baixada ao lado desta pasta: `python biblioteca.py buscar postgres`.
+
+## Começar
+No Windows, dois cliques em `abrir.bat`: liga o GitBOOT e abre a tela no Google Chrome. Fechar a janela preta desliga.
