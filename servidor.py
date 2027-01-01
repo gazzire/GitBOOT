@@ -11,6 +11,7 @@ import subprocess
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from equipe import Equipe
 from historico import Historico
 from parada import Executor, Parada
 from rotinas import Relogio, Rotinas
@@ -36,6 +37,7 @@ def criar(pasta=DADOS, porta=PORTA):
     parada = Parada(pasta)
     rotinas = Rotinas(pasta)
     historico = Historico(pasta)
+    equipe = Equipe(pasta)
 
     class Tela(BaseHTTPRequestHandler):
         def _enviar(self, corpo, codigo=200, tipo="application/json"):
@@ -57,7 +59,8 @@ def criar(pasta=DADOS, porta=PORTA):
 
         def _estado(self):
             return {"tarefas": tarefas.listar(), "parado": parada.parado(),
-                    "rotinas": rotinas.listar(), "historico": historico.ultimos()}
+                    "rotinas": rotinas.listar(), "historico": historico.ultimos(),
+                    "equipe": [{"nome": i["nome"], "papel": i["papel"]} for i in equipe.listar()]}
 
         def do_GET(self):
             if self.path == "/":

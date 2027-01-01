@@ -25,6 +25,8 @@
 <ul id="lista"></ul>
 <h2>Rotinas</h2>
 <ul id="rotinas"></ul>
+<h2>Time</h2>
+<ul id="equipe"></ul>
 <h2>Histórico</h2>
 <ul id="historico"></ul>
 <script>
@@ -57,6 +59,7 @@ function linha(texto) {
 }
 
 function mostrar(estado) {
+  $("equipe").replaceChildren(...estado.equipe.map((i) => linha(`${i.nome}: ${i.papel}`)));
   $("historico").replaceChildren(...estado.historico.map((h) =>
     linha(h.quando.slice(5, 16).replace("T", " ") + "  " + h.texto)));
   $("rotinas").replaceChildren(...estado.rotinas.map((r) =>
