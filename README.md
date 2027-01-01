@@ -13,3 +13,5 @@ It is meant for three things:
 Early stage. Only what is listed below works today.
 
 ## What works
+
+- **Task list** saved on your computer, Python only: `python tarefas.py nova "call the bank"`, `python tarefas.py listar`, `python tarefas.py feita 1`.
