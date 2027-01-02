@@ -1,3 +1,5 @@
+![GitBOOT](capa-gitboot-forte.gif)
+
 # GitBOOT
 
 [Português](README.pt-BR.md)
