@@ -1,4 +1,4 @@
-![GitBOOT](capa-gitboot-forte.gif)
+![GitBOOT](capa-gitboot-grande.gif)
 
 # GitBOOT
 
